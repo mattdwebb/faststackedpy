@@ -115,3 +115,15 @@ python -m pytest -q
 The [MIT license](LICENSE) applies to this implementation; linked provenance
 notes identify external methods and validation software. Cite the underlying
 estimator as well as the software revision used.
+
+## Repeated assignments and deletions
+
+`prepare_estimator(...)` accepts the same data and estimator specification as
+`fit(...)` and owns its input snapshot. Its `evaluate(cohorts=..., omit=...,
+native=False)` method calculates the scalar target for an assignment and optional
+whole-cluster deletion. Cohorts follow `cluster_ids` order; omit is an original
+cluster label. All eligibility rules and aggregation weights are recomputed.
+Use `native=True` to calculate the assignment-specific analytic standard error.
+The ordinary `fit` function retains its complete observed-result diagnostics.
+Prepared objects are per-call working objects, not a global cache or a format
+for persisted statistical results. A worker must own its own prepared object.
